@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buzz Market — Premium Liquor & Convenience | Lincoln Park, Chicago</title>
+<meta name="description" content="Buzz Market — Lincoln Park's premier destination for fine wines, craft spirits, artisan beer, cigars, and everyday essentials. Delivery available via DoorDash, Uber Eats & Postmates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black-deep: #0a0a0a;
+  --black: #111111;
+  --black-light: #161616;
+  --black-card: #1a1a1a;
+  --gold: #C9A84C;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-glow: rgba(201,168,76,0.08);
+  --white: #f5f5f0;
+  --white-dim: #b0afa8;
+  --gray: #888;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--black-deep);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--black-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4b85c; }
+
+/* Selection */
+::selection { background: var(--gold); color: var(--black-deep); }
+
+/* ===== UTILITY ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: 120px 0; }
+.gold-line { width: 60px; height: 2px; background: var(--gold); }
+.gold-line-center { width: 60px; height: 2px; background: var(--gold); margin: 0 auto; }
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--white);
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--white-dim);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-top: 20px;
+}
+.gold-sep {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal, .reveal-left, .reveal-right {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal { transform: translateY(40px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal.visible, .reveal-left.visible, .reveal-right.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+.stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.stagger.visible > * { opacity: 1; transform: translateY(0); }
+.stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
+.stagger.visible > *:nth-child(2) { transition-delay: 0.15s; }
+.stagger.visible > *:nth-child(3) { transition-delay: 0.25s; }
+.stagger.visible > *:nth-child(4) { transition-delay: 0.35s; }
+.stagger.visible > *:nth-child(5) { transition-delay: 0.45s; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 40px;
+  height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--gold-dim);
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white-dim);
+  text-decoration: none; position: relative; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1.5px; background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-order {
+  font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--gold);
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  padding: 10px 24px; cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+.nav-order:hover { background: var(--gold); color: var(--black-deep); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 8px; z-index: 1100;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+  background: var(--black); z-index: 1050;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 40px;
+  transition: right 0.4s cubic-bezier(0.65,0,0.35,1);
+  box-shadow: -8px 0 30px rgba(0,0,0,0.5);
+}
+.mobile-menu.open { right: 0; }
+.mobile-menu a {
+  font-family: var(--font-serif); font-size: 28px; color: var(--white);
+  text-decoration: none; padding: 16px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: color 0.3s, padding-left 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); padding-left: 12px; }
+.mobile-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); z-index: 1040;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.mobile-overlay.show { opacity: 1; pointer-events: all; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.85) 50%, var(--black-deep) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 700px; padding: 0 24px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 16px;
+  margin-bottom: 32px;
+}
+.hero-badge-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-badge-text {
+  font-size: 11px; font-weight: 600; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold);
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 500; line-height: 1.05;
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+}
+.hero-sub {
+  font-size: 17px; color: var(--white-dim);
+  line-height: 1.7; max-width: 480px; margin: 0 auto 40px;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; text-decoration: none;
+  background: var(--gold); color: var(--black-deep);
+  border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-gold:hover { background: #d4b85c; transform: translateY(-2px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; text-decoration: none;
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: float 2.5s ease-in-out infinite;
+}
+.scroll-indicator span {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white-dim);
+}
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== DELIVERY ===== */
+.delivery { background: var(--black); }
+.delivery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.delivery-cards { display: flex; flex-direction: column; gap: 20px; }
+.delivery-card {
+  background: var(--black-light);
+  padding: 32px; border-radius: 2px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.4s, transform 0.3s, box-shadow 0.3s;
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.delivery-card:hover {
+  border-top-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.delivery-card-icon {
+  flex-shrink: 0; width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold-glow); border-radius: 50%;
+}
+.delivery-card-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; }
+.delivery-card h4 {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 500;
+  margin-bottom: 8px;
+}
+.delivery-card p { font-size: 14px; color: var(--white-dim); line-height: 1.6; }
+
+/* ===== SPIRITS SHOWCASE ===== */
+.spirits { background: var(--black-deep); }
+.spirits-header { text-align: center; margin-bottom: 64px; }
+.spirits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 28px; max-width: 1000px; margin: 0 auto;
+}
+.spirit-card {
+  background: var(--black-light);
+  border-radius: 2px; overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.spirit-card:nth-child(2) { transform: translateY(32px); }
+.spirit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.spirit-card:nth-child(2):hover { transform: translateY(26px); }
+.spirit-card-img {
+  width: 100%; height: 280px; object-fit: cover;
+  filter: brightness(0.85);
+  transition: filter 0.4s, transform 0.5s;
+}
+.spirit-card:hover .spirit-card-img { filter: brightness(1); transform: scale(1.04); }
+.spirit-card-img-wrap { overflow: hidden; }
+.spirit-card-body { padding: 28px; }
+.spirit-card-body h4 {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 500;
+  margin-bottom: 10px;
+}
+.spirit-card-body p { font-size: 14px; color: var(--white-dim); line-height: 1.6; margin-bottom: 16px; }
+.spirit-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.spirit-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--gold);
+  padding: 4px 12px; border: 1px solid var(--gold-dim);
+}
+
+/* ===== CATEGORIES ===== */
+.categories { background: var(--black); }
+.categories-header { text-align: center; margin-bottom: 64px; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+.cat-item {
+  position: relative; overflow: hidden; border-radius: 2px;
+  height: 320px; cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: border-color 0.4s;
+}
+.cat-item:hover { border-color: var(--gold); }
+.cat-item:nth-child(1) { grid-column: span 4; }
+.cat-item:nth-child(2) { grid-column: span 4; }
+.cat-item:nth-child(3) { grid-column: span 4; }
+.cat-item:nth-child(4) { grid-column: span 5; height: 300px; }
+.cat-item:nth-child(5) { grid-column: span 7; height: 300px; }
+.cat-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: brightness(0.55);
+}
+.cat-item:hover img { transform: scale(1.08); filter: brightness(0.4); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px;
+  background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.8) 100%);
+}
+.cat-overlay h4 {
+  font-family: var(--font-serif); font-size: 24px; font-weight: 500;
+  transform: translateY(8px);
+  transition: transform 0.4s;
+}
+.cat-item:hover .cat-overlay h4 { transform: translateY(0); }
+.cat-overlay p {
+  font-size: 13px; color: var(--white-dim);
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+  margin-top: 6px;
+}
+.cat-item:hover .cat-overlay p { opacity: 1; transform: translateY(0); }
+
+/* ===== WHY US ===== */
+.why { background: var(--black-deep); }
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.why-features { display: flex; flex-direction: column; gap: 36px; }
+.why-feature {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+}
+.why-num {
+  font-family: var(--font-serif); font-size: 36px; font-weight: 500;
+  color: var(--gold); opacity: 0.5; line-height: 1; flex-shrink: 0;
+  min-width: 48px;
+}
+.why-feature h4 {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 500;
+  margin-bottom: 8px;
+}
+.why-feature p { font-size: 14px; color: var(--white-dim); line-height: 1.6; }
+.why-img-wrap { position: relative; }
+.why-img {
+  width: 100%; height: 560px; object-fit: cover;
+  border-radius: 2px; position: relative; z-index: 2;
+}
+.why-img-frame {
+  position: absolute; top: 24px; left: 24px;
+  width: 100%; height: 100%;
+  border: 1.5px solid var(--gold);
+  border-radius: 2px; z-index: 1;
+}
+
+/* ===== HOURS ===== */
+.hours { background: var(--black); }
+.hours-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.hours-card {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 48px;
+  position: relative;
+}
+.hours-card::before {
+  content: ''; position: absolute; top: 0; left: 48px;
+  width: 60px; height: 3px; background: var(--gold);
+}
+.hours-card h3 {
+  font-family: var(--font-serif); font-size: 28px; font-weight: 500;
+  margin-bottom: 32px;
+}
+.hours-row {
+  display: flex; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 15px;
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-day { color: var(--white); font-weight: 500; }
+.hours-time { color: var(--white-dim); }
+.hours-open { color: var(--gold); font-weight: 600; }
+.location-block h3 {
+  font-family: var(--font-serif); font-size: 28px; font-weight: 500;
+  margin-bottom: 24px;
+}
+.location-address {
+  font-family: var(--font-serif); font-size: 32px; font-weight: 400;
+  line-height: 1.3; color: var(--white);
+  margin-bottom: 32px;
+}
+.location-address span { color: var(--gold); }
+.location-phone {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 18px; color: var(--white-dim);
+  margin-bottom: 12px;
+}
+.location-phone svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; }
+.location-phone a { color: var(--white-dim); text-decoration: none; transition: color 0.3s; }
+.location-phone a:hover { color: var(--gold); }
+.location-map {
+  margin-top: 32px; width: 100%; height: 220px;
+  border: 1px solid rgba(201,168,76,0.15);
+  filter: grayscale(0.8) brightness(0.7) contrast(1.1);
+  transition: filter 0.4s;
+}
+.location-map:hover { filter: grayscale(0.3) brightness(0.85) contrast(1); }
+
+/* ===== CTA ===== */
+.cta {
+  position: relative; padding: 120px 0;
+  overflow: hidden;
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1920&q=80') center/cover no-repeat;
+}
+.cta-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10,10,10,0.82);
+}
+.cta-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 600px; margin: 0 auto;
+}
+.cta-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500; line-height: 1.15;
+  margin-bottom: 20px;
+}
+.cta-content p {
+  font-size: 17px; color: var(--white-dim); line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--black-deep);
+  padding: 80px 0 40px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand h3 {
+  font-family: var(--font-serif); font-size: 24px; font-weight: 600;
+  margin-bottom: 16px;
+}
+.footer-brand h3 span { color: var(--gold); }
+.footer-brand p { font-size: 14px; color: var(--white-dim); line-height: 1.7; max-width: 280px; }
+.footer-social {
+  display: flex; gap: 16px; margin-top: 24px;
+}
+.footer-social a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%; transition: border-color 0.3s, background 0.3s;
+}
+.footer-social a:hover { border-color: var(--gold); background: var(--gold-glow); }
+.footer-social a svg { width: 18px; height: 18px; fill: var(--white); transition: fill 0.3s; }
+.footer-social a:hover svg { fill: var(--gold); }
+.footer-col h4 {
+  font-family: var(--font-serif); font-size: 16px; font-weight: 500;
+  margin-bottom: 20px; color: var(--white);
+}
+.footer-col a {
+  display: block; font-size: 14px; color: var(--white-dim);
+  text-decoration: none; padding: 6px 0;
+  transition: color 0.3s, padding-left 0.3s;
+}
+.footer-col a:hover { color: var(--gold); padding-left: 6px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--gray);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .delivery-grid, .why-grid, .hours-grid { grid-template-columns: 1fr; gap: 48px; }
+  .spirits-grid { gap: 20px; }
+  .spirit-card:nth-child(2) { transform: translateY(0); }
+  .spirit-card:nth-child(2):hover { transform: translateY(-6px); }
+  .cat-item { height: 260px; }
+  .cat-item:nth-child(4), .cat-item:nth-child(5) { height: 260px; }
+  .why-img { height: 400px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section-pad { padding: 80px 0; }
+  .hero { min-height: 600px; }
+  .hero-sub { font-size: 15px; }
+  .spirits-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .cat-grid { grid-template-columns: 1fr 1fr; }
+  .cat-item { height: 220px; }
+  .cat-item:nth-child(1) { grid-column: span 2; }
+  .cat-item:nth-child(2) { grid-column: span 1; }
+  .cat-item:nth-child(3) { grid-column: span 1; }
+  .cat-item:nth-child(4) { grid-column: span 1; height: 220px; }
+  .cat-item:nth-child(5) { grid-column: span 1; height: 220px; }
+  .hours-card { padding: 32px; }
+  .location-address { font-size: 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 36px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .cat-grid { grid-template-columns: 1fr; }
+  .cat-item:nth-child(1) { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">BUZZ <span>MARKET</span></a>
+  <ul class="nav-links">
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+  </ul>
+  <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" class="nav-order">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#delivery">Delivery</a>
+  <a href="#products">Products</a>
+  <a href="#categories">Categories</a>
+  <a href="#about">About</a>
+  <a href="#hours">Hours</a>
+  <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" style="color:var(--gold);">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-line"></div>
+      <span class="hero-badge-text">Lincoln Park &bull; Chicago</span>
+      <div class="hero-badge-line"></div>
+    </div>
+    <h1>Your Neighborhood <em>Market,</em> Elevated</h1>
+    <p class="hero-sub">Fine wines, craft spirits, artisan beers, premium cigars, and everyday essentials — all under one roof in the heart of Lincoln Park.</p>
+    <div class="hero-buttons">
+      <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" class="btn-gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Order Delivery
+      </a>
+      <a href="#categories" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        Explore
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- DELIVERY -->
+<section class="delivery section-pad" id="delivery">
+  <div class="container">
+    <div class="delivery-grid">
+      <div class="reveal-left">
+        <span class="section-label">Get It Delivered</span>
+        <h2 class="section-heading">Your Favorites,<br>Delivered Fast</h2>
+        <p class="section-sub">From craft cocktails ingredients to late-night snacks — order through your favorite delivery app and we'll have it at your door in minutes.</p>
+        <div style="margin-top:32px;">
+          <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" class="btn-gold">
+            Order on DoorDash
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="delivery-cards stagger">
+        <div class="delivery-card">
+          <div class="delivery-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <h4>DoorDash</h4>
+            <p>Fast delivery from our full inventory. Spirits, wine, beer, snacks, and more.</p>
+          </div>
+        </div>
+        <div class="delivery-card">
+          <div class="delivery-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Uber Eats</h4>
+            <p>Convenience at your fingertips. Browse, order, and enjoy from the comfort of home.</p>
+          </div>
+        </div>
+        <div class="delivery-card">
+          <div class="delivery-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Postmates</h4>
+            <p>Get anything from our shelves delivered right to your doorstep, anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- SPIRITS SHOWCASE -->
+<section class="spirits section-pad" id="products">
+  <div class="container">
+    <div class="spirits-header reveal">
+      <span class="section-label">Curated Selection</span>
+      <h2 class="section-heading">Premium Spirits &amp; More</h2>
+      <p class="section-sub" style="margin:20px auto 0;">Hand-picked bottles from world-renowned distilleries, local craft favorites, and everything in between.</p>
+    </div>
+    <div class="spirits-grid stagger">
+      <div class="spirit-card">
+        <div class="spirit-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80" alt="Premium Wine Selection" class="spirit-card-img">
+        </div>
+        <div class="spirit-card-body">
+          <h4>Fine Wines</h4>
+          <p>From bold Napa reds to crisp French whites — explore our curated wine wall with bottles for every palate and occasion.</p>
+          <div class="spirit-tags">
+            <span class="spirit-tag">Red</span>
+            <span class="spirit-tag">White</span>
+            <span class="spirit-tag">Rosé</span>
+          </div>
+        </div>
+      </div>
+      <div class="spirit-card">
+        <div class="spirit-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="Craft Spirits" class="spirit-card-img">
+        </div>
+        <div class="spirit-card-body">
+          <h4>Craft Spirits</h4>
+          <p>Small-batch whiskeys, premium tequilas, artisan gins, and rare finds you won't see at the big-box stores.</p>
+          <div class="spirit-tags">
+            <span class="spirit-tag">Whiskey</span>
+            <span class="spirit-tag">Tequila</span>
+            <span class="spirit-tag">Gin</span>
+          </div>
+        </div>
+      </div>
+      <div class="spirit-card">
+        <div class="spirit-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&q=80" alt="Craft Beer" class="spirit-card-img">
+        </div>
+        <div class="spirit-card-body">
+          <h4>Craft Beer</h4>
+          <p>Local Chicago brews, rotating seasonal taps, IPAs, stouts, lagers, and sours from the best craft breweries.</p>
+          <div class="spirit-tags">
+            <span class="spirit-tag">IPA</span>
+            <span class="spirit-tag">Stout</span>
+            <span class="spirit-tag">Lager</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- CATEGORIES -->
+<section class="categories section-pad" id="categories">
+  <div class="container">
+    <div class="categories-header reveal">
+      <span class="section-label">What We Carry</span>
+      <h2 class="section-heading">Browse Our Categories</h2>
+    </div>
+    <div class="cat-grid stagger">
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&q=80" alt="Wine Collection">
+        <div class="cat-overlay">
+          <h4>Wine</h4>
+          <p>Reds, whites, rosés & sparkling</p>
+        </div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80" alt="Spirits & Liquor">
+        <div class="cat-overlay">
+          <h4>Spirits</h4>
+          <p>Whiskey, vodka, tequila & more</p>
+        </div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&q=80" alt="Craft Beer">
+        <div class="cat-overlay">
+          <h4>Craft Beer</h4>
+          <p>Local brews & imports</p>
+        </div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1589307357824-96b8f1c44eaa?w=600&q=80" alt="Cigars & Tobacco">
+        <div class="cat-overlay">
+          <h4>Cigars &amp; Tobacco</h4>
+          <p>Premium cigars & accessories</p>
+        </div>
+      </div>
+      <div class="cat-item">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80" alt="Groceries & Essentials">
+        <div class="cat-overlay">
+          <h4>Groceries &amp; CBD</h4>
+          <p>Everyday essentials & wellness</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- WHY US -->
+<section class="why section-pad" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="reveal">
+          <span class="section-label">Why Buzz Market</span>
+          <h2 class="section-heading">Not Your Average<br>Corner Store</h2>
+          <p class="section-sub" style="margin-bottom:48px;">We've reimagined the neighborhood market — blending a premium selection with genuine convenience and the kind of service that keeps you coming back.</p>
+        </div>
+        <div class="why-features stagger">
+          <div class="why-feature">
+            <span class="why-num">01</span>
+            <div>
+              <h4>Curated Selection</h4>
+              <p>Every bottle on our shelf is hand-picked. We carry what we'd drink ourselves — nothing filler, nothing forgettable.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <span class="why-num">02</span>
+            <div>
+              <h4>Neighborhood First</h4>
+              <p>We're Lincoln Park locals. We know what the neighborhood wants because we live here too.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <span class="why-num">03</span>
+            <div>
+              <h4>Fast Delivery</h4>
+              <p>Need it now? Order through DoorDash, Uber Eats, or Postmates and we'll get it to your door in minutes.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <span class="why-num">04</span>
+            <div>
+              <h4>Open Late</h4>
+              <p>Open until midnight on weekends. Whether it's a Tuesday restock or a Saturday night run, we've got you covered.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-img-wrap reveal-right">
+        <img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=600&q=80" alt="Inside Buzz Market" class="why-img">
+        <div class="why-img-frame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- HOURS -->
+<section class="hours section-pad" id="hours">
+  <div class="container">
+    <div class="hours-grid">
+      <div class="reveal-left">
+        <div class="hours-card">
+          <h3>Store Hours</h3>
+          <div class="hours-row">
+            <span class="hours-day">Monday</span>
+            <span class="hours-time">10:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Tuesday</span>
+            <span class="hours-time">10:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Wednesday</span>
+            <span class="hours-time">10:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Thursday</span>
+            <span class="hours-time">10:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Friday</span>
+            <span class="hours-time hours-open">10:00 AM – 12:00 AM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time hours-open">10:00 AM – 12:00 AM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time">10:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="location-block reveal-right">
+        <h3>Find Us</h3>
+        <p class="location-address">2451 N Lincoln Ave<br><span>Chicago, IL 60614</span></p>
+        <div class="location-phone">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+18722749289">(872) 274-9289</a>
+        </div>
+        <div class="location-phone">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <a href="https://instagram.com/buzzmarketchicago" target="_blank" rel="noopener">@buzzmarketchicago</a>
+        </div>
+        <iframe class="location-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2968.5!2d-87.6495!3d41.9275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880fd2d3e5e1e1e1%3A0x1!2s2451+N+Lincoln+Ave%2C+Chicago%2C+IL+60614!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-sep"></div>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-content reveal">
+      <div class="gold-line-center" style="margin-bottom:24px;"></div>
+      <h2>Ready to Stock Up?</h2>
+      <p>Skip the trip. Order your favorites for delivery and get them at your door in minutes — or stop by and say hello.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" class="btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Order Delivery
+        </a>
+        <a href="tel:+18722749289" class="btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>BUZZ <span>MARKET</span></h3>
+        <p>Lincoln Park's premier destination for fine wines, craft spirits, artisan beer, premium cigars, and everyday essentials.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/buzzmarketchicago" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.doordash.com/en/convenience/store/buzz-market-chicago-30969400/" target="_blank" rel="noopener" aria-label="DoorDash">
+            <svg viewBox="0 0 24 24"><path d="M23.071 8.409a6.09 6.09 0 00-5.396-3.228H.584A.589.589 0 00.17 6.184L3.894 9.93a1.752 1.752 0 001.242.516h12.049a1.554 1.554 0 11.031 3.108H8.91a.589.589 0 00-.415 1.003l3.725 3.747a1.752 1.752 0 001.242.516h3.757a6.09 6.09 0 005.852-7.411z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#products">Our Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About Us</a>
+        <a href="#hours">Hours & Location</a>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#categories">Wine</a>
+        <a href="#categories">Spirits</a>
+        <a href="#categories">Craft Beer</a>
+        <a href="#categories">Cigars & Tobacco</a>
+        <a href="#categories">Groceries & CBD</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+18722749289">(872) 274-9289</a>
+        <a href="https://maps.google.com/?q=2451+N+Lincoln+Ave+Chicago+IL+60614" target="_blank" rel="noopener">2451 N Lincoln Ave<br>Chicago, IL 60614</a>
+        <a href="https://instagram.com/buzzmarketchicago" target="_blank" rel="noopener">@buzzmarketchicago</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Buzz Market. All rights reserved.</span>
+      <span>Lincoln Park, Chicago</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+function toggleMenu() {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  mobileOverlay.classList.toggle('show');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+}
+hamburger.addEventListener('click', toggleMenu);
+mobileOverlay.addEventListener('click', toggleMenu);
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
+
+// Scroll reveal
+const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => {
+  observer.observe(el);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
